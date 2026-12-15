@@ -107,6 +107,17 @@ Category, phase, topic and search filters do hide ideas.
 
 Weights, thresholds and sort order are stored per device in `localStorage`, never in the repository.
 
+## Recent ideas and per-idea pages
+
+The **Registradas** section (left side) hides ideas created before a cutoff: last 24 h, 7 days or
+30 days (`createdAt`). Picking one switches "Ordenar por" to **Mais recentes** (`createdAt`, newest
+first); "Qualquer data" switches back to the score if the sort was still "Mais recentes".
+
+Each idea has its own page at `<site>/#ideia=<id>`. Open an idea in the list to get **Abrir página
+da ideia** and **Copiar link**. The page asks for the password first when the session is locked, then
+shows only that idea; **Ver todas as ideias** goes back to the list. The id is a random UUID and the
+idea itself stays encrypted, so the link reveals nothing without the password.
+
 ## Phases
 
 | Stored value | Label | Meaning |

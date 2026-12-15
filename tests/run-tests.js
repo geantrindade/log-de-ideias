@@ -12,7 +12,7 @@ const core = html.slice(html.indexOf('/* CORE-START'), html.indexOf('/* CORE-END
 if (!core) throw new Error('CORE block not found');
 
 const ctx = vm.createContext({ crypto: globalThis.crypto, TextEncoder, TextDecoder, atob, btoa, Uint8Array, JSON, Math, Number, String, Array, Set, Date, Error });
-vm.runInContext(core + '\n;globalThis.__core = { textToB64, b64ToText, newKeyMaterial, encryptWith, parseEnvelope, decryptWithPassword, decryptWithKey, scoreIdea, arrangeQueue, parseImport, applyUpdates, feas, feasRated, normalizeIdea, normalizeData, fold, ITERATIONS };', ctx);
+vm.runInContext(core + '\n;globalThis.__core = { textToB64, b64ToText, newKeyMaterial, encryptWith, parseEnvelope, decryptWithPassword, decryptWithKey, scoreIdea, arrangeQueue, parseImport, applyUpdates, feas, feasRated, normalizeIdea, normalizeData, fold, ITERATIONS, createdWithin, ideaIdFromHash, ideaHash };', ctx);
 const C = ctx.__core;
 
 let passed = 0, failed = 0;
@@ -283,6 +283,36 @@ async function test(name, fn) {
     assert.equal(i.novelty, 3); assert.equal(i.excitement, 3);
     assert.equal(i.effortWeeks, 4); assert.deepEqual([...i.tags], []);
     assert.ok(i.id && i.createdAt && i.updatedAt);
+  });
+
+  await test('recent filter: createdWithin by days', () => {
+    const now = Date.parse('2030-01-10T12:00:00Z');
+    const mk = d => C.normalizeIdea({ title: 'x', createdAt: d });
+    assert.equal(C.createdWithin(mk('2030-01-10T01:00:00Z'), 1, now), true);
+    assert.equal(C.createdWithin(mk('2030-01-09T11:59:00Z'), 1, now), false);
+    assert.equal(C.createdWithin(mk('2030-01-04T00:00:00Z'), 7, now), true);
+    assert.equal(C.createdWithin(mk('2029-12-01T00:00:00Z'), 30, now), false);
+    assert.equal(C.createdWithin(mk('2001-01-01T00:00:00Z'), null, now), true);
+    assert.equal(C.createdWithin({ createdAt: 'lixo' }, 7, now), false);
+  });
+
+  await test('sort "recent" puts newest first, ignoring score', () => {
+    const ideas = [
+      C.normalizeIdea({ title: 'velha boa', createdAt: '2030-01-01T00:00:00Z', novelty: 5, excitement: 5, feasibility: 5 }),
+      C.normalizeIdea({ title: 'nova fraca', createdAt: '2030-01-09T00:00:00Z', novelty: 1, excitement: 1, feasibility: 1 }),
+      C.normalizeIdea({ title: 'meio', createdAt: '2030-01-05T00:00:00Z' }),
+    ];
+    const { items } = C.arrangeQueue(ideas, { wNov: 5, wExc: 5, wFeas: 5 }, { time: null, nov: null, exc: null, feas: null }, 'recent');
+    assert.deepEqual(items.map(x => x.idea.title), ['nova fraca', 'meio', 'velha boa']);
+  });
+
+  await test('per-idea hash round trip', () => {
+    const id = '3f2b-ção/&x';
+    assert.equal(C.ideaIdFromHash(C.ideaHash(id)), id);
+    assert.equal(C.ideaIdFromHash('#ideia=abc'), 'abc');
+    assert.equal(C.ideaIdFromHash(''), null);
+    assert.equal(C.ideaIdFromHash('#outra=abc'), null);
+    assert.equal(C.ideaIdFromHash('#ideia=%E0%A4%A'), null);
   });
 
   await test('accent-insensitive search fold', () => {
