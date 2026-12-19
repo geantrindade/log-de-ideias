@@ -1,6 +1,6 @@
 # Log de ideias
 
-A personal dashboard for logging and prioritizing ideas (science experiments, apps, software, games, other).
+A personal dashboard for logging and prioritizing ideas (science experiments, apps, software, games, websites, studies, other).
 It runs entirely in the browser on GitHub Pages: no backend, no build step, no third-party scripts.
 
 ## How it works

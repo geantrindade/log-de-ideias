@@ -14,7 +14,7 @@
   --bg: #1B1E24; --surface: #23272F; --surface-2: #1F232A; --line: #343A46;
   --field: #4A5160; --text: #E6E8EC; --text-2: #A3ABBA; --accent: #8FA2FF;
   --on-accent: #14161B; --warn: #F0A070; --danger: #F07070;
-  --c-exp: #8FA2FF; --c-app: #4FD1B5; --c-soft: #C4A7FF; --c-jogo: #F5A25D; --c-outro: #A3ABBA;
+  --c-exp: #8FA2FF; --c-app: #4FD1B5; --c-soft: #C4A7FF; --c-jogo: #F5A25D; --c-site: #F58FC0; --c-estudo: #E6D36A; --c-outro: #A3ABBA;
   --radius: 10px;
   color-scheme: dark;
 }
@@ -514,7 +514,7 @@ async function decryptWithPassword(password, text) {
 }
 function sameSalt(a, b) { return !!a && !!b && bytesToB64(a) === bytesToB64(b); }
 
-const CATEGORIES = ['exp', 'app', 'soft', 'jogo', 'outro'];
+const CATEGORIES = ['exp', 'app', 'soft', 'jogo', 'site', 'estudo', 'outro'];
 // Stored phase values. Labels live in the UI section.
 const PHASES = ['inbox', 'eval', 'doing', 'done', 'archived'];
 function clampInt(v, lo, hi, dflt) {
@@ -698,8 +698,8 @@ const ideaHash = id => '#ideia=' + encodeURIComponent(id);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const CAT_LABEL = { exp: 'Experimento', app: 'App', soft: 'Software', jogo: 'Jogo', outro: 'Outro' };
-const CAT_LONG = { exp: 'Experimento científico', app: 'App', soft: 'Software', jogo: 'Jogo', outro: 'Outro' };
+const CAT_LABEL = { exp: 'Experimento', app: 'App', soft: 'Software', jogo: 'Jogo', site: 'Site', estudo: 'Estudo', outro: 'Outro' };
+const CAT_LONG = { exp: 'Experimento científico', app: 'App', soft: 'Software', jogo: 'Jogo', site: 'Site', estudo: 'Estudo', outro: 'Outro' };
 const PHASE_LABEL = { inbox: 'Anotada', eval: 'Explorando', doing: 'Fazendo', done: 'Feita', archived: 'Arquivada' };
 const PHASE_HINT = {
   inbox: 'Registrada para não esquecer, ainda sem análise',
